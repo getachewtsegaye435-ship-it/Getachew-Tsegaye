@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080909">
+<title>Good Investor Dashboard</title>
+<style>
+:root{--bg:#080909;--panel:#141615;--panel2:#1b1e1c;--gold:#e4b94f;--muted:#a7aaa5;--line:#2a2d29;--green:#7acb9a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f4ef;font-family:Inter,Arial,sans-serif;min-height:100vh}
+.app{max-width:480px;margin:auto;min-height:100vh;padding:18px 16px 92px;background:linear-gradient(180deg,#101210 0,#080909 42%)}
+header{display:flex;align-items:center;justify-content:space-between;margin:6px 0 22px}
+.brand{display:flex;align-items:center;gap:10px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#f3d477,#a8791d);display:grid;place-items:center;color:#17130a;font-weight:900;font-size:22px;box-shadow:0 5px 20px #b88a3033}
+.brand strong{display:block;letter-spacing:1.2px;font-size:14px}.brand small{color:var(--muted);font-size:11px;letter-spacing:1.4px}
+.avatar{border:1px solid #49402a;background:#211d12;color:var(--gold);width:39px;height:39px;border-radius:50%;display:grid;place-items:center;font-weight:700}
+.hello{font-size:14px;color:var(--muted);margin-bottom:5px}.welcome{font-size:22px;font-weight:750;margin:0 0 17px}
+.balance{padding:21px;border-radius:20px;background:linear-gradient(125deg,#302719,#171712 68%,#222017);border:1px solid #68522a;position:relative;overflow:hidden}
+.balance:after{content:"";position:absolute;width:170px;height:170px;border:1px solid #d5ad4b22;border-radius:50%;right:-65px;top:-75px;box-shadow:0 0 0 18px #d5ad4b0b,0 0 0 38px #d5ad4b08}
+.bal-label{color:#d4c39a;font-size:12px}.amount{font-size:34px;font-weight:800;letter-spacing:-1px;margin:10px 0 18px}.bal-foot{display:flex;justify-content:space-between;align-items:center;color:#d7caa9;font-size:11px}.demo{background:#51401e;color:#ffe19a;padding:5px 9px;border-radius:20px;font-weight:700}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:13px 0 23px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:14px}.stat small{color:var(--muted);font-size:11px}.stat strong{display:block;font-size:19px;margin-top:8px}.stat span{color:var(--green);font-size:11px}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:22px 0 12px}.section-head h2{font-size:16px;margin:0}.section-head a{font-size:12px;color:var(--gold);text-decoration:none}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:11px}.action{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 13px;min-height:105px;text-align:left;color:#fff;cursor:pointer}.action:active{transform:scale(.98)}.ico{width:34px;height:34px;border-radius:11px;background:#332a18;color:var(--gold);display:grid;place-items:center;font-size:18px;margin-bottom:12px}.action b{font-size:13px;display:block}.action small{font-size:10px;color:var(--muted);display:block;margin-top:5px}
+.activity{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:3px 14px}.empty{color:var(--muted);font-size:12px;text-align:center;padding:20px 8px}
+.notice{font-size:10px;color:#a9a18e;line-height:1.5;margin:18px 3px 0}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);display:grid;grid-template-columns:repeat(4,1fr);background:#111311f5;border-top:1px solid var(--line);padding:9px 8px calc(9px + env(safe-area-inset-bottom));backdrop-filter:blur(12px)}
+nav button{border:0;background:none;color:#898d86;font-size:10px;padding:5px;cursor:pointer}nav button span{display:block;font-size:19px;margin-bottom:4px}nav button.active{color:var(--gold)}
+.overlay{display:none;position:fixed;inset:0;background:#000b;align-items:end;justify-content:center;padding:14px}.sheet{width:min(450px,100%);background:#171a17;border:1px solid #514329;border-radius:20px;padding:20px;margin-bottom:12px}.sheet h3{margin:0 0 8px}.sheet p{color:var(--muted);font-size:13px;line-height:1.5}.close{float:right;background:none;color:#eee;border:0;font-size:22px}.primary{width:100%;border:0;border-radius:12px;background:var(--gold);color:#17130a;padding:13px;font-weight:800;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand"><div class="logo">G</div><div><strong>GOOD INVESTOR</strong><small>GROW WITH PURPOSE</small></div></div><div class="avatar">GI</div></header>
+<div class="hello">Welcome back,</div><h1 class="welcome">Good Investor 👋</h1>
+<section class="balance"><div class="bal-label">Available wallet balance</div><div class="amount">$0.00</div><div class="bal-foot"><span>USD WALLET</span><span class="demo">DEMO PREVIEW</span></div></section>
+<div class="stats"><div class="stat"><small>Total earned</small><strong>$0.00</strong><span>+ Demo account</span></div><div class="stat"><small>Total withdrawn</small><strong>$0.00</strong><span>Not available yet</span></div></div>
+<div class="section-head"><h2>Explore services</h2><a href="#" onclick="show('Services','Choose an available section. Features are preview-only at this stage.');return false">View all</a></div>
+<div class="actions">
+<button class="action" onclick="show('Watch Ads','Ad tasks are not active yet. No earnings are generated in this preview.')"><div class="ico">▶</div><b>Watch Ads</b><small>Earn through eligible tasks</small></button>
+<button class="action" onclick="show('Daily Tasks','Daily tasks will appear here after the task system is configured.')"><div class="ico">✓</div><b>Daily Tasks</b><small>Complete available activities</small></button>
+<button class="action" onclick="show('Invite Friends','Referral tracking is not active yet. Do not promise rewards until a funded reward policy is set.')"><div class="ico">♧</div><b>Invite Friends</b><small>Referral program preview</small></button>
+<button class="action" onclick="show('Withdraw','Withdrawals are disabled in this demo. A verified payment provider and funded balance are required before enabling payouts.')"><div class="ico">↗</div><b>Withdraw</b><small>Secure payout options</small></button>
+</div>
+<div class="section-head"><h2>Recent activity</h2><a href="#" onclick="show('Activity','Your transactions will appear here once a secure backend is connected.');return false">See all</a></div>
+<div class="activity"><div class="empty">◷<br><br>No transactions yet</div></div>
+<p class="notice">Demo preview only. The displayed balance is not real money. Tasks, referrals, deposits and withdrawals are not connected or available.</p>
+</div>
+<nav><button class="active" onclick="tab(this,'Home')"><span>⌂</span>Home</button><button onclick="tab(this,'Ads')"><span>▶</span>Ads</button><button onclick="tab(this,'Tasks')"><span>✓</span>Tasks</button><button onclick="tab(this,'Profile')"><span>♙</span>Profile</button></nav>
+<div class="overlay" id="overlay" onclick="if(event.target===this)hide()"><div class="sheet"><button class="close" onclick="hide()">×</button><h3 id="modalTitle"></h3><p id="modalText"></p><button class="primary" onclick="hide()">Got it</button></div></div>
+<script>
+function show(t,m){document.getElementById('modalTitle').textContent=t;document.getElementById('modalText').textContent=m;document.getElementById('overlay').style.display='flex'}
+function hide(){document.getElementById('overlay').style.display='none'}
+function tab(el,name){document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));el.classList.add('active');if(name!=='Home')show(name,name+' section is a preview. Connect the app backend to activate this section.')}
+</script>
+</body></html>
